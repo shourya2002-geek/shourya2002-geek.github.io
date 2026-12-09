@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shourya Gupta</title>
+<meta name="description" content="Shourya Gupta — research on reliable multimodal machine learning, graph learning and clinical AI.">
+<meta name="author" content="Shourya Gupta">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔬</text></svg>">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1f1f1f;
+    --muted: #6b6b6b;
+    --accent: #b509ac;
+    --rule: #e6e6e6;
+    --badge-bg: #b509ac;
+    --badge-text: #ffffff;
+    --code-bg: #f6f6f6;
+    --nav-bg: rgba(255,255,255,0.92);
+  }
+  html[data-theme="dark"] {
+    --bg: #1c1c1d;
+    --text: #e8e8e8;
+    --muted: #a3a3a3;
+    --accent: #2698ba;
+    --rule: #333335;
+    --badge-bg: #2698ba;
+    --badge-text: #ffffff;
+    --code-bg: #262628;
+    --nav-bg: rgba(28,28,29,0.92);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    transition: background .2s, color .2s;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Navigation */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--nav-bg);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-inner {
+    max-width: 930px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .nav-name { color: var(--text); font-size: 18px; }
+  .nav-name b { font-weight: 700; }
+  .nav-links { display: flex; align-items: center; gap: 22px; }
+  .nav-links a { color: var(--text); font-size: 15px; }
+  .nav-links a:hover { color: var(--accent); text-decoration: none; }
+  #theme-toggle {
+    background: none; border: none; cursor: pointer; color: var(--text);
+    padding: 4px; display: flex; align-items: center;
+  }
+  #theme-toggle svg { width: 18px; height: 18px; }
+
+  main { max-width: 930px; margin: 0 auto; padding: 36px 20px 20px; }
+
+  /* About */
+  .post-header h1 { font-size: 40px; font-weight: 300; margin: 0 0 4px; }
+  .post-header h1 b { font-weight: 700; }
+  .desc { color: var(--muted); font-size: 16px; margin-bottom: 24px; }
+  .profile { float: right; width: 30%; max-width: 240px; margin: 0 0 16px 28px; text-align: center; }
+  .profile img, .profile .avatar {
+    width: 100%; aspect-ratio: 1 / 1; border-radius: 8px; object-fit: cover;
+    box-shadow: 0 2px 10px rgba(0,0,0,.12);
+  }
+  .profile .avatar {
+    display: flex; align-items: center; justify-content: center;
+    background: var(--accent); color: #fff; font-size: 56px; font-weight: 300; letter-spacing: 2px;
+  }
+  .profile .loc { color: var(--muted); font-size: 14px; margin-top: 10px; line-height: 1.4; }
+  .about p { margin: 0 0 14px; }
+  .social { clear: both; display: flex; gap: 18px; justify-content: center; padding: 20px 0 6px; }
+  .social a { color: var(--text); display: inline-flex; }
+  .social a:hover { color: var(--accent); }
+  .social svg { width: 30px; height: 30px; }
+
+  /* Sections */
+  h2 {
+    font-size: 26px; font-weight: 400; margin: 40px 0 14px;
+    color: var(--accent);
+  }
+
+  /* News */
+  table.news { width: 100%; border-collapse: collapse; }
+  table.news td { padding: 6px 0; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  table.news tr:last-child td { border-bottom: none; }
+  table.news td.date { width: 110px; white-space: nowrap; font-weight: 600; padding-right: 18px; }
+
+  /* Publications */
+  ol.pubs { list-style: none; padding: 0; margin: 0; counter-reset: pub; }
+  ol.pubs li { display: flex; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  ol.pubs li:last-child { border-bottom: none; }
+  .abbr { flex: 0 0 118px; }
+  .abbr span {
+    display: block; text-align: center; font-size: 12px; font-weight: 600;
+    background: var(--badge-bg); color: var(--badge-text); border-radius: 3px; padding: 3px 4px;
+  }
+  .pub-body { flex: 1; min-width: 0; }
+  .pub-title { font-weight: 600; }
+  .pub-authors { font-size: 15px; }
+  .pub-authors em { font-style: normal; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  .pub-venue { font-size: 15px; font-style: italic; color: var(--muted); }
+  .links { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .links a, .links button {
+    font-size: 12px; text-transform: uppercase; letter-spacing: .3px;
+    border: 1px solid var(--text); color: var(--text); background: none; border-radius: 3px;
+    padding: 1px 8px; cursor: pointer; font-family: inherit; line-height: 1.6;
+  }
+  .links a:hover, .links button:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  pre.bib {
+    display: none; margin: 10px 0 0; padding: 10px 12px; background: var(--code-bg);
+    border-radius: 4px; font-size: 12.5px; line-height: 1.45; overflow-x: auto; white-space: pre;
+  }
+  pre.bib.open { display: block; }
+
+  footer {
+    max-width: 930px; margin: 30px auto 0; padding: 18px 20px 30px;
+    border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .post-header h1 { font-size: 32px; }
+    .profile { float: none; width: 60%; margin: 0 auto 18px; }
+    ol.pubs li { flex-direction: column; gap: 6px; }
+    .abbr { flex: none; width: 118px; }
+    .nav-links { gap: 14px; }
+    table.news td.date { width: 84px; padding-right: 10px; }
+  }
+</style>
+<script>
+  // Apply the saved or system theme before the page paints.
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem("theme"); } catch (e) {}
+    if (!theme && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+    if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  })();
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-name" href="#about"><b>Shourya</b> Gupta</a>
+    <div class="nav-links">
+      <a href="#about">about</a>
+      <a href="#news">news</a>
+      <a href="#publications">publications</a>
+      <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about">
+    <header class="post-header">
+      <h1><b>Shourya</b> Gupta</h1>
+      <div class="desc">Research Associate @ MICoSys Lab, San José State University</div>
+    </header>
+
+    <div class="profile">
+      <!-- To add a photo: put prof_pic.jpg in this folder and replace the next line with
+           <img src="prof_pic.jpg" alt="Shourya Gupta"> -->
+      <div class="avatar" aria-hidden="true">SG</div>
+      <div class="loc">Bengaluru, India</div>
+    </div>
+
+    <div class="about">
+      <p>
+        I am a Research Associate at the
+        Machine Intelligence and Complex Systems (MICoSys) Lab
+        at San José State University, working with Dr. Saptarshi Sengupta on how language-model representations shape
+        link prediction on dynamic, text-attributed graphs.
+      </p>
+      <p>
+        My research interests lie in <b>reliable multimodal machine learning</b>: representing heterogeneous data well,
+        combining sources so they inform one another, and building systems that stay dependable when an input is
+        missing, noisy or misleading. I have worked across ECG and retinal images, multispectral and satellite imagery,
+        structured clinical records, text and temporal graphs.
+      </p>
+      <p>
+        Previously, I was a Senior Associate Engineer at <b>GSK</b>'s R&amp;D Technology organization, where I built
+        agentic AI and ML platforms for scientific research, including an LLM-powered incident triage framework and a
+        research analyst agent that unifies more than ten data sources. Before that, I did research at
+        Manipal Institute of Technology and IIT Kharagpur, and interned at Mindkosh AI and SAP Labs.
+      </p>
+      <p>
+        I received my B.Tech in Computer Science and Engineering from
+        <a href="https://manipal.edu/mit.html" target="_blank" rel="noopener">Manipal Institute of Technology</a> in 2024.
+      </p>
+    </div>
+
+    <div class="social">
+      <a href="mailto:13.shourya@gmail.com" title="Email" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.3-.5 7.7 6.1L19.7 5H4.3ZM20 6.6l-7.4 5.9a1 1 0 0 1-1.2 0L4 6.6v11.9c0 .3.2.5.5.5h15c.3 0 .5-.2.5-.5V6.6Z"/></svg>
+      </a>
+      <a href="https://scholar.google.com/citations?user=BaPjM4kAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9.5l4 2.4V16c0 2.8 3.1 5 7 5s7-2.2 7-5v-4.1l2-1.2V17h2V9.5L12 3Zm0 2.3 7.6 4.5L12 14.3 4.4 9.8 12 5.3ZM7 13.1l5 3 5-3V16c0 1.5-2.2 3-5 3s-5-1.5-5-3v-2.9Z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/shourya-gupta-80237b1b9/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      </a>
+      <a href="https://github.com/shourya2002-geek" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================== NEWS ===================== -->
+  <section id="news">
+    <h2>news</h2>
+    <table class="news">
+      <tr><td class="date">Nov 2026</td><td>Presented our poster on LLM semantics and structure for link prediction in temporal text-attributed graphs at the <b>Stanford Graph Learning Workshop 2026</b>.</td></tr>
+      <tr><td class="date">Jan 2026</td><td>Joined the MICoSys Lab at San José State University as a Research Associate.</td></tr>
+      <tr><td class="date">Jan 2026</td><td>Received GSK's <b>Ahead Together Award</b>.</td></tr>
+      <tr><td class="date">2025</td><td>Presented our work on retrieval-augmented generation for cancer survival analysis at the <b>AAAI 2025 Spring Symposium</b>.</td></tr>
+      <tr><td class="date">Aug 2024</td><td>Joined GSK's R&amp;D Technology organization in Bengaluru.</td></tr>
+      <tr><td class="date">Nov 2023</td><td>Presented <i>SatelTensor</i> at the Tensor Computation and Machine Learning Workshop, IISc, and our ocular diagnostics platform at the Digital Health Symposium, IIT Kharagpur.</td></tr>
+      <tr><td class="date">2023</td><td><i>QuCardio</i> published in <b>IEEE Access</b>.</td></tr>
+      <tr><td class="date">Sep 2022</td><td>Our team was among the top 16 finalists at the Quantum Science and Technology Hackathon 2022, out of 1,600+ participants from 25+ countries.</td></tr>
+    </table>
+  </section>
+
+  <!-- ===================== PUBLICATIONS ===================== -->
+  <section id="publications">
+    <h2>publications</h2>
+    <ol class="pubs">
+
+      <li>
+        <div class="abbr"><span>Workshop 2026</span></div>
+        <div class="pub-body">
+          <div class="pub-title">On Link Prediction Using Node-Pair LLM Semantics and Structure in Temporal Text-Attributed Graphs</div>
+          <div class="pub-authors">G. M. Prabhu, <em>S. Gupta</em>, A. Nagarajan, M. Choudhary, K. Potika, S. Sengupta</div>
+          <div class="pub-venue">Poster, Stanford Graph Learning Workshop 2026, Stanford University</div>
+        </div>
+      </li>
+
+      <li>
+        <div class="abbr"><span>AAAI-SS 2025</span></div>
+        <div class="pub-body">
+          <div class="pub-title">Survival Analysis for Cancers of the Brain, CNS and Bone using Retrieval Augmented Generation on the SEER Database</div>
+          <div class="pub-authors">J. Vaidyanathan, <em>S. Gupta</em>, J. Lee, S. Prabhu, S. Sengupta</div>
+          <div class="pub-venue">AAAI 2025 Spring Symposium</div>
+          <div class="links">
+            <a href="https://ojs.aaai.org/index.php/AAAI-SS/article/view/35549" target="_blank" rel="noopener">PDF</a>
+            <button class="bib-btn">Bib</button>
+          </div>
+<pre class="bib">@inproceedings{vaidyanathan2025survival,
+  title     = {Survival Analysis for Cancers of the Brain, CNS and Bone using
+               Retrieval Augmented Generation on the SEER Database},
+  author    = {Vaidyanathan, J. and Gupta, Shourya and Lee, J. and
+               Prabhu, S. and Sengupta, Saptarshi},
+  booktitle = {AAAI 2025 Spring Symposium},
+  year      = {2025},
+  url       = {https://ojs.aaai.org/index.php/AAAI-SS/article/view/35549}
+}</pre>
+        </div>
+      </li>
+
+      <li>
+        <div class="abbr"><span>Procedia CS 2024</span></div>
+        <div class="pub-body">
+          <div class="pub-title">Addressing Vaccine Misinformation on Social Media by Leveraging Transformers and User Association Dynamics</div>
+          <div class="pub-authors">C. Rao, <em>S. Gupta</em>, G. M. Prabhu, A. R. Kumar, N. P. Shetty</div>
+          <div class="pub-venue">Procedia Computer Science 235 (ICMLDE 2023), 2024</div>
+          <div class="links">
+            <a href="https://doi.org/10.1016/j.procs.2024.04.171" target="_blank" rel="noopener">PDF</a>
+            <button class="bib-btn">Bib</button>
+          </div>
+<pre class="bib">@article{rao2024vaccine,
+  title   = {Addressing Vaccine Misinformation on Social Media by Leveraging
+             Transformers and User Association Dynamics},
+  author  = {Rao, C. and Gupta, Shourya and Prabhu, G. M. and
+             Kumar, A. R. and Shetty, N. P.},
+  journal = {Procedia Computer Science},
+  volume  = {235},
+  pages   = {1803--1813},
+  year    = {2024},
+  doi     = {10.1016/j.procs.2024.04.171}
+}</pre>
+        </div>
+      </li>
+
+      <li>
+        <div class="abbr"><span>IEEE Access 2023</span></div>
+        <div class="pub-body">
+          <div class="pub-title">QuCardio: Application of Quantum Machine Learning for Detection of Cardiovascular Diseases</div>
+          <div class="pub-authors">S. Prabhu, <em>S. Gupta</em>, G. M. Prabhu, A. Dhanuka, V. Bhat K</div>
+          <div class="pub-venue">IEEE Access, 2023</div>
+          <div class="links">
+            <a href="https://ieeexplore.ieee.org/document/10335179" target="_blank" rel="noopener">PDF</a>
+            <button class="bib-btn">Bib</button>
+          </div>
+<pre class="bib">@article{prabhu2023qucardio,
+  title   = {QuCardio: Application of Quantum Machine Learning for Detection
+             of Cardiovascular Diseases},
+  author  = {Prabhu, S. and Gupta, Shourya and Prabhu, G. M. and
+             Dhanuka, A. and Bhat K, Vivekananda},
+  journal = {IEEE Access},
+  year    = {2023},
+  url     = {https://ieeexplore.ieee.org/document/10335179}
+}</pre>
+        </div>
+      </li>
+
+      <li>
+        <div class="abbr"><span>JPCS 2023</span></div>
+        <div class="pub-body">
+          <div class="pub-title">A Systematic Review of Deep Learning Approaches for Vessel Segmentation in Retinal Fundus Images</div>
+          <div class="pub-authors">G. Hegde, S. Prabhu, <em>S. Gupta</em>, G. M. Prabhu, A. Palorkar, M. V. Srujan, S. V. Bhandary</div>
+          <div class="pub-venue">Journal of Physics: Conference Series 2571 (AICECS 2023)</div>
+          <div class="links">
+            <a href="https://iopscience.iop.org/article/10.1088/1742-6596/2571/1/012021" target="_blank" rel="noopener">PDF</a>
+            <button class="bib-btn">Bib</button>
+          </div>
+<pre class="bib">@article{hegde2023systematic,
+  title   = {A Systematic Review of Deep Learning Approaches for Vessel
+             Segmentation in Retinal Fundus Images},
+  author  = {Hegde, G. and Prabhu, S. and Gupta, Shourya and Prabhu, G. M. and
+             Palorkar, A. and Srujan, M. V. and Bhandary, S. V.},
+  journal = {Journal of Physics: Conference Series},
+  volume  = {2571},
+  number  = {1},
+  pages   = {012021},
+  year    = {2023},
+  doi     = {10.1088/1742-6596/2571/1/012021}
+}</pre>
+        </div>
+      </li>
+
+      <li>
+        <div class="abbr"><span>CCIS 2023</span></div>
+        <div class="pub-body">
+          <div class="pub-title">EyeEncrypt: A Cyber-Secured Framework for Retinal Image Segmentation</div>
+          <div class="pub-authors">G. Hegde, <em>S. Gupta</em>, G. M. Prabhu, S. V. Bhandary</div>
+          <div class="pub-venue">Applications and Techniques in Information Security (ATIS 2022), Springer CCIS</div>
+          <div class="links">
+            <a href="https://doi.org/10.1007/978-981-99-2264-2_9" target="_blank" rel="noopener">PDF</a>
+            <button class="bib-btn">Bib</button>
+          </div>
+<pre class="bib">@inproceedings{hegde2023eyeencrypt,
+  title     = {EyeEncrypt: A Cyber-Secured Framework for Retinal Image Segmentation},
+  author    = {Hegde, G. and Gupta, Shourya and Prabhu, G. M. and Bhandary, S. V.},
+  booktitle = {Applications and Techniques in Information Security (ATIS 2022)},
+  series    = {Communications in Computer and Information Science},
+  publisher = {Springer},
+  year      = {2023},
+  doi       = {10.1007/978-981-99-2264-2_9}
+}</pre>
+        </div>
+      </li>
+
+      <li>
+        <div class="abbr"><span>TCML 2023</span></div>
+        <div class="pub-body">
+          <div class="pub-title">SatelTensor: An Interactive Tool for Enhanced Satellite Data Exploration through Tensor Decomposition Techniques</div>
+          <div class="pub-authors"><em>S. Gupta</em>, G. M. Prabhu</div>
+          <div class="pub-venue">Poster, Tensor Computation and Machine Learning Workshop 2023, Indian Institute of Science</div>
+          <div class="links">
+            <a href="https://sites.google.com/view/wtcml/home" target="_blank" rel="noopener">Workshop</a>
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <div class="abbr"><span>DHSR 2023</span></div>
+        <div class="pub-body">
+          <div class="pub-title">Enhanced Analytics and Procedural Decision-Making for Ocular Diagnostics using Multi-Modal Data</div>
+          <div class="pub-authors"><em>S. Gupta</em>, G. Hegde, S. Prabhu, G. M. Prabhu, S. Rathinam, S. V. Bhandary</div>
+          <div class="pub-venue">Digital Health Symposium and Roundtable 2023, IIT Kharagpur</div>
+          <div class="links">
+            <a href="http://digital-health.one/roundtable/2023/" target="_blank" rel="noopener">Symposium</a>
+          </div>
+        </div>
+      </li>
+
+    </ol>
+    <p style="margin-top:18px; font-size:15px;">
+      See also my <a href="https://scholar.google.com/citations?user=BaPjM4kAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> profile.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2026 Shourya Gupta &middot; <a href="mailto:13.shourya@gmail.com">13.shourya@gmail.com</a>
+</footer>
+
+<script>
+  // Dark-mode toggle
+  document.getElementById("theme-toggle").addEventListener("click", function () {
+    var root = document.documentElement;
+    var dark = root.getAttribute("data-theme") === "dark";
+    if (dark) root.removeAttribute("data-theme"); else root.setAttribute("data-theme", "dark");
+    try { localStorage.setItem("theme", dark ? "light" : "dark"); } catch (e) {}
+  });
+  // BibTeX toggles
+  document.querySelectorAll(".bib-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var pre = btn.closest(".pub-body").querySelector("pre.bib");
+      if (pre) pre.classList.toggle("open");
+    });
+  });
+</script>
+</body>
+</html>
